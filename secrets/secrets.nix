@@ -12,6 +12,9 @@ let
   };
 in
   {
+    "lume-relay-apns-ids.age".publicKeys = keys.users ++ [keys.hosts.junction];
+    "lume-relay-apns-key.age".publicKeys = keys.users ++ [keys.hosts.junction];
+    "lume-relay-state-key.age".publicKeys = keys.users ++ [keys.hosts.junction];
     "poseidon-discord-token.age".publicKeys = keys.users ++ [keys.hosts.junction];
     "poseidon-twitch-client-secret.age".publicKeys = keys.users ++ [keys.hosts.junction];
     "radicle-github-token.age".publicKeys = keys.users ++ [keys.hosts.junction];

@@ -308,6 +308,56 @@ journalctl -M poseidonllm -u llama-server -f
 
 The agent downloads new game data each time it starts and restarts every day at 11:00 UTC.
 
+## lume-relay on junction
+
+`deploy/junction/lumerelay.nix` runs [lume-relay](https://github.com/landaire/lume#push-relay) in the `lumerelay` NixOS container. The relay holds the Signal connection of lume on the iPhone while iOS suspends lume, and sends the phone a notification with no content when a message arrives. It never acknowledges messages, so they stay queued for the phone.
+
+The container reaches only DNS and HTTPS. Its pairing and status endpoint is plain HTTP on port 8787. Junction forwards that port only for connections that arrive over the tailnet at its tailnet IPv4 address, `100.116.109.29`. The container accepts it from tailnet addresses and from junction, because Tailscale masquerades forwarded traffic. The pairing code gives the phone that address rather than junction's MagicDNS name, which also resolves to an IPv6 address that is not forwarded. If junction ever joins the tailnet again with a new address, update `tailnetAddress` in `deploy/junction/lumerelay.nix` and pair again. Tailscale must be on when the phone pairs or changes the pairing.
+
+The lume repository is private, like Poseidon. Its input lives in the deployment lock and is fetched with the token in `secrets/radicle-github-token.age`, which must be allowed to read `landaire/lume`. The lock must name a lume revision that has lume-relay before the secrets below are committed, or the rebuild fails. Update only the lume pin with:
+
+```console
+mise run update:lume
+```
+
+The relay needs three secrets and stays off until all of them exist. Until then each rebuild prints a warning.
+
+- `secrets/lume-relay-apns-key.age` is the APNs authentication key, the `AuthKey_<key id>.p8` file from the Apple Developer site. One key serves the sandbox and production environments.
+- `secrets/lume-relay-apns-ids.age` holds the key ID and the team ID as `key_id=...` and `team_id=...` lines.
+- `secrets/lume-relay-state-key.age` holds 32 random bytes in base64, which encrypt the saved pairing. Replacing it makes the saved pairing unreadable, so pair the phone again afterwards.
+
+Create them and commit them:
+
+```console
+cd secrets
+cat /path/to/AuthKey_ABC123DEFG.p8 | nix run 'path:..#agenix' -- -e lume-relay-apns-key.age
+printf 'key_id=ABC123DEFG\nteam_id=DEF123GHIJ\n' | nix run 'path:..#agenix' -- -e lume-relay-apns-ids.age
+openssl rand -base64 32 | nix run 'path:..#agenix' -- -e lume-relay-state-key.age
+cd ..
+jj commit -m "lume-relay: add secrets" secrets/lume-relay-apns-key.age secrets/lume-relay-apns-ids.age secrets/lume-relay-state-key.age
+```
+
+Then deploy with `mise run rebuild:junction`.
+
+Pair the phone once the relay runs. The command shows a QR code for lume to scan, valid for 10 minutes:
+
+```console
+ssh -t root@junction.tail8a811.ts.net 'nixos-container run lumerelay -- lume-relay pair'
+```
+
+Show the pairing and connection state, or make the relay forget the phone and its Signal password:
+
+```console
+ssh root@junction.tail8a811.ts.net 'nixos-container run lumerelay -- lume-relay status'
+ssh root@junction.tail8a811.ts.net 'nixos-container run lumerelay -- lume-relay unpair'
+```
+
+The phone can unpair itself too. Any tailnet machine can read the status with `curl http://100.116.109.29:8787/v1/status`. On junction, follow the relay with:
+
+```console
+journalctl -M lumerelay -u lume-relay -f
+```
+
 ## Secrets
 
 Secrets are [agenix](https://github.com/ryantm/agenix) files in `secrets/`,

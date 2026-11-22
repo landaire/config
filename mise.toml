@@ -28,6 +28,13 @@ token=$(cd secrets && AGENIX_RULES=secrets.nix nix run 'path:..#agenix' -- -d ra
 NIX_CONFIG="access-tokens = github.com=$token" nix flake update poseidon --flake ./deploy/junction
 """
 
+[tasks."update:lume"]
+description = "Update the private lume deployment input"
+run = """
+token=$(cd secrets && AGENIX_RULES=secrets.nix nix run 'path:..#agenix' -- -d radicle-github-token.age)
+NIX_CONFIG="access-tokens = github.com=$token" nix flake update lume --flake ./deploy/junction
+"""
+
 [tasks."rebuild:junction"]
 description = "junction: sync this tree to the server and switch (builds on the host)"
 run = """
