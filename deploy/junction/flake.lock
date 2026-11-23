@@ -540,11 +540,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1795389599,
-        "narHash": "sha256-6rUX2zFU61KA60nxQnFU2zl322ZrjEWlhEPbRg54sRg=",
+        "lastModified": 1795396780,
+        "narHash": "sha256-bh8V/Y5YflXEliNZDL2O9nClyqXuBOqulMylXDkzfwA=",
         "owner": "landaire",
         "repo": "lume",
-        "rev": "1a49fb48e82abfe740b3dc743e35d05d10979e9d",
+        "rev": "1bcd2b3fef3190407e463b1237dba4fdaacac16d",
         "type": "github"
       },
       "original": {
