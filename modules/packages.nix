@@ -11,6 +11,8 @@ let
     version = "unstable";
     src = inputs.steamroom;
     cargoLock.lockFile = inputs.steamroom + "/Cargo.lock";
+    nativeBuildInputs = [ pkgs.pkg-config ];
+    buildInputs = [ pkgs.zstd ];
     cargoBuildFlags = [
       "--package"
       "steamroom-cli"
