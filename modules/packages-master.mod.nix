@@ -5,6 +5,7 @@
     nixpkgs.overlays = [
       (import ../overlays/master.nix inputs)
       (import ../overlays/reindeer.nix)
+      (import ../overlays/omp.nix)
     ];
   };
 }

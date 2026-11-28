@@ -155,6 +155,7 @@ in
         overlays = [
           (import ../overlays/master.nix self.inputs)
           (import ../overlays/reindeer.nix)
+          (import ../overlays/omp.nix)
         ];
         config = {
           allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) allowedUnfree;
