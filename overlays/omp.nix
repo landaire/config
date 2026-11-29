@@ -3,7 +3,7 @@
 # this version.
 final: prev:
 let
-  version = "19.3.0";
+  version = "19.4.0";
 in
 {
   omp =
@@ -18,12 +18,12 @@ in
               owner = "can1357";
               repo = "oh-my-pi";
               tag = "v${finalAttrs.version}";
-              hash = "sha256-DaKYtTiI+TLg6mOaNAGdJnHyN+PpgF1/srGFio5qQ4M=";
+              hash = "sha256-vzQog5Z5s9HjeGSumhxQkq363bowagyXDq7ztUB8eR0=";
             };
 
             cargoDeps = final.rustPlatform.fetchCargoVendor {
               inherit (finalAttrs) src;
-              hash = "sha256-DmYcAECfN+bVVFLgKP1ayL+W6/8ELNOVZbkwqXd99Hs=";
+              hash = "sha256-NtIxxnixHUzuFbym3QcNgLkUxXbh38umuWSiKDrSVRY=";
             };
 
             node_modules = old.node_modules.overrideAttrs {
