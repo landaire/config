@@ -94,7 +94,7 @@
         };
         git.fetch = [ "origin" "upstream" ];
         git.push = "origin";
-        git.sign-on-push = true;
+        revsets.git-sign-on-push = "~signed() & mine()";
 
         signing.backend = "ssh";
         signing.behavior = "own";
