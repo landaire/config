@@ -42,6 +42,11 @@
           language-servers = ["nil"];
           auto-format = true;
         }
+        {
+          name = "markdown";
+          soft-wrap.enable = true;
+          language-servers = ["harper-ls"];
+        }
       ];
 
       language-server.nil.config.nil.formatting.command = [

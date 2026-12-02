@@ -95,6 +95,8 @@ in {
     omp
     # google shit
     antigravity-cli
+    # Spell check
+    harper
   ];
 
   # Desktop tools shared by macOS and Linux workstations. Linux uses a wrapper
