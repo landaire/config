@@ -97,6 +97,8 @@ in {
     antigravity-cli
     # Spell check
     harper
+    # Markdown formatter
+    rumdl
   ];
 
   # Desktop tools shared by macOS and Linux workstations. Linux uses a wrapper

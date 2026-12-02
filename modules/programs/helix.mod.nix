@@ -45,7 +45,14 @@
         {
           name = "markdown";
           soft-wrap.enable = true;
-          language-servers = ["harper-ls"];
+          language-servers = [
+            "harper-ls"
+            "rumdl"
+          ];
+          formatter = {
+            command = "rumdl";
+            args = ["check" "--fix" "--stdin"];
+          };
         }
       ];
 

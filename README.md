@@ -6,7 +6,7 @@ the home layer (instead of home-manager).
 
 ## Layout
 
-```
+```text
 flake.nix              # flake-parts mkFlake; globs and imports every **/*.mod.nix
 lib/
   default.nix          # extends nixpkgs lib (merged into `lib` everywhere)
@@ -79,7 +79,7 @@ see "richese (Bazzite / Linux)" below.
 
 Use the `mise` tasks (they include `sudo`, required for activation):
 
-```
+```text
 mise run rebuild:caladan   # or salusa / ix / rossak / work
 mise run rebuild            # list targets
 ```
@@ -99,7 +99,7 @@ the same shared hjem home modules as the macOS hosts above.
 There is a single entry point for it, `richese-switch` - the darwin-rebuild
 analogue for this host. Bootstrapping a fresh machine:
 
-```
+```text
 1. Install Nix (Determinate Systems installer).
 2. Clone this repo; from its root run:  nix run 'path:.#richese-switch'
    (full sync: home + apps + system; one sudo prompt; no rpm-ostree staging -
@@ -214,7 +214,7 @@ open --raw /absolute/path/to/landaire-contrib-token |
 After deploying, the first mirror run starts on the next hour. To start it
 now, on junction:
 
-```
+```text
 nixos-container run radicle -- systemctl start --no-block radicle-mirror
 journalctl -M radicle -u radicle-mirror -f
 ```
