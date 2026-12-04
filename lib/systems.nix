@@ -152,11 +152,7 @@ in
       ];
       pkgs = import self.inputs.nixpkgs {
         inherit system;
-        overlays = [
-          (import ../overlays/master.nix self.inputs)
-          (import ../overlays/reindeer.nix)
-          (import ../overlays/omp.nix)
-        ];
+        overlays = [ (import ../overlays/master.nix self.inputs) ];
         config = {
           allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) allowedUnfree;
           # The CLI is bundled with radicle-node. Keep the transport-risk

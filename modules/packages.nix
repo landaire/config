@@ -1,9 +1,5 @@
 # CLI tool lists for workstations and the NixOS build server.
-{
-  pkgs,
-  inputs,
-  trunk ? pkgs.trunk,
-}:
+{ pkgs, inputs }:
 let
   system = pkgs.stdenv.hostPlatform.system;
   steamroom = pkgs.rustPlatform.buildRustPackage {
