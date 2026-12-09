@@ -1,14 +1,16 @@
 # CLI tool lists for workstations and the NixOS build server.
-{ pkgs, inputs }:
-let
+{
+  pkgs,
+  inputs,
+}: let
   system = pkgs.stdenv.hostPlatform.system;
   steamroom = pkgs.rustPlatform.buildRustPackage {
     pname = "steamroom";
     version = "unstable";
     src = inputs.steamroom;
     cargoLock.lockFile = inputs.steamroom + "/Cargo.lock";
-    nativeBuildInputs = [ pkgs.pkg-config ];
-    buildInputs = [ pkgs.zstd ];
+    nativeBuildInputs = [pkgs.pkg-config];
+    buildInputs = [pkgs.zstd];
     cargoBuildFlags = [
       "--package"
       "steamroom-cli"
@@ -24,7 +26,7 @@ let
     meta = {
       description = "Utilities for interacting with Steam APIs";
       homepage = "https://github.com/landaire/steamroom";
-      license = with pkgs.lib.licenses; [ mit asl20 ];
+      license = with pkgs.lib.licenses; [mit asl20];
       mainProgram = "steamroom";
       platforms = [
         "aarch64-darwin"
@@ -35,21 +37,64 @@ let
   zed = pkgs.writeShellScriptBin "zed" ''
     exec flatpak run dev.zed.Zed "$@"
   '';
-in
-{
+in {
   common = with pkgs; [
-    nh fd git tealdeer watchman curl wget p7zip yt-dlp doggo mise procs sd
-    gh hexyl eza ffmpeg imagemagick python3 rage crabz fzf git-cliff nil alejandra
-    just httpie htop bottom hyperfine jaq neovim uv sccache protobuf delta rustup
-    zellij mosh devenv tuicr
+    nh
+    fd
+    git
+    tealdeer
+    watchman
+    curl
+    wget
+    p7zip
+    yt-dlp
+    doggo
+    mise
+    procs
+    sd
+    gh
+    hexyl
+    eza
+    ffmpeg
+    imagemagick
+    python3
+    rage
+    crabz
+    fzf
+    git-cliff
+    nil
+    alejandra
+    just
+    httpie
+    htop
+    bottom
+    hyperfine
+    jaq
+    neovim
+    uv
+    sccache
+    protobuf
+    delta
+    rustup
+    zellij
+    mosh
+    devenv
+    tuicr
     # former homebrew brews (cross-platform):
-    cmake ninja pkg-config cargo-binstall
+    cmake
+    ninja
+    pkg-config
+    cargo-binstall
     # build toolchain for buck2 projects:
-    buck2 reindeer
+    buck2
+    reindeer
     # gcloud + dotnet (were casks):
-    google-cloud-sdk dotnet-sdk
+    google-cloud-sdk
+    dotnet-sdk
     # oh-my-pi
     omp
+    # google shit
+    antigravity-cli
   ];
 
   # Desktop tools shared by macOS and Linux workstations. Linux uses a wrapper
@@ -61,10 +106,21 @@ in
       pkgs.hcloud
       inputs.hxy.packages.${system}.default
     ]
-    ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ zed ];
+    ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [zed];
 
   personal = with pkgs; [
-    sendme bacon kondo zola asciinema mdbook claude-code codex trunk mergiraf
-    opencode dioxus-cli nodejs_26
+    sendme
+    bacon
+    kondo
+    zola
+    asciinema
+    mdbook
+    claude-code
+    codex
+    trunk
+    mergiraf
+    opencode
+    dioxus-cli
+    nodejs_26
   ];
 }

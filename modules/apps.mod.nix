@@ -7,19 +7,20 @@
     ...
   }: let
     inherit (lib.modules) mkIf mkMerge;
-    pkgLists = import ./packages.nix { inherit pkgs inputs; };
+    pkgLists = import ./packages.nix {inherit pkgs inputs;};
   in {
     config = mkMerge [
       {
         # The CLI is bundled with radicle-node. Pin the exception so a version
         # change requires reviewing its unauthenticated private-repo transport.
-        nixpkgs.config.permittedInsecurePackages = [ "radicle-node-1.10.3" ];
+        nixpkgs.config.permittedInsecurePackages = ["radicle-node-1.10.3"];
 
         # Unfree allowlist (replaces blanket allowUnfree). Extend as builds reveal more.
         allowedUnfreePackageNames = [
           "claude-code"
           "google-cloud-sdk"
           "dotnet-sdk"
+          "antigravity-cli"
         ];
 
         # COMMON CLI (home-owned tools omitted: nushell/zoxide/starship/atuin/jj/lazyjj/difftastic/bat/ripgrep)
@@ -84,29 +85,35 @@
   # The server receives shared developer/admin tools through systemPackages,
   # but not the workstation-only package set. hjem installs its own
   # `programs.*` tools separately into the user profile on both platforms.
-  flake.nixosModules.apps =
-    { pkgs, isPersonal, inputs, lib, ... }:
-    let
-      inherit (lib.lists) optionals;
-      pkgLists = import ./packages.nix { inherit pkgs inputs; };
-    in
-    {
-      allowedUnfreePackageNames = [
-        "claude-code"
-        "google-cloud-sdk"
-        "dotnet-sdk"
-      ];
+  flake.nixosModules.apps = {
+    pkgs,
+    isPersonal,
+    inputs,
+    lib,
+    ...
+  }: let
+    inherit (lib.lists) optionals;
+    pkgLists = import ./packages.nix {inherit pkgs inputs;};
+  in {
+    allowedUnfreePackageNames = [
+      "claude-code"
+      "google-cloud-sdk"
+      "dotnet-sdk"
+    ];
 
-      environment.systemPackages = pkgLists.common ++ optionals isPersonal pkgLists.personal;
-    };
+    environment.systemPackages = pkgLists.common ++ optionals isPersonal pkgLists.personal;
+  };
 
-  flake.homeModules.apps =
-    { pkgs, isPersonal, inputs, lib, ... }:
-    let
-      inherit (lib.lists) optionals;
-      pkgLists = import ./packages.nix { inherit pkgs inputs; };
-    in
-    {
-      packages = pkgLists.common ++ pkgLists.workstation ++ optionals isPersonal pkgLists.personal;
-    };
+  flake.homeModules.apps = {
+    pkgs,
+    isPersonal,
+    inputs,
+    lib,
+    ...
+  }: let
+    inherit (lib.lists) optionals;
+    pkgLists = import ./packages.nix {inherit pkgs inputs;};
+  in {
+    packages = pkgLists.common ++ pkgLists.workstation ++ optionals isPersonal pkgLists.personal;
+  };
 }
