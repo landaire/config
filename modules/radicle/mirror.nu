@@ -5,7 +5,7 @@
 # sends data in plaintext and lets a peer claim any allow-listed Node ID:
 # https://radicle.dev/2026/09/23/disclosure-of-vulnerability-in-network-protocol
 const repository_slugs = [
-  "landaire/noscope360"
+  "landaire/xenonite"
   "landaire/xenon-forge"
   "landaire-contrib/buck2-rustc-bootstrap"
   "landaire-contrib/llvm-project"

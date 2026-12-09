@@ -155,7 +155,7 @@ Not automated by the switch - install or use these as-is:
 
 `modules/radicle.mod.nix` runs a Radicle seed node, Tor client, onion service, and radicle-httpd in the `radicle` NixOS container on junction. It forwards HTTP port 8080 and Radicle node port 8776 for LAN and tailnet clients. An hourly timer runs `modules/radicle/mirror.nu`, which mirrors and seeds only this allow list:
 
-- `landaire/noscope360`
+- `landaire/xenonite`
 - `landaire/xenon-forge`
 - `landaire-contrib/buck2-rustc-bootstrap`
 - `landaire-contrib/llvm-project`
