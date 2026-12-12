@@ -74,8 +74,10 @@
             qemu-img create -q -f qcow2 "$disk.new" ${diskSize}
             mv "$disk.new" "$disk"
             # A new disk needs new firmware variables, whose boot entries
-            # name the old disk.
+            # name the old disk, and a new TPM, which holds the old
+            # installation's keys.
             rm -f "$state/OVMF_VARS.fd"
+            rm -rf "$state/tpm"
             fresh=1
           fi
 
@@ -105,8 +107,8 @@
           if [ -n "$fresh" ]; then
             # The disc's boot program waits for a key before it starts Setup.
             (
-              sleep 3
-              for _ in $(seq 40); do
+              sleep 2
+              for _ in $(seq 20); do
                 echo "sendkey ret" | socat - "UNIX-CONNECT:$RUNTIME_DIRECTORY/monitor.sock" >/dev/null 2>&1 || true
                 sleep 0.5
               done
