@@ -99,6 +99,7 @@
       "claude-code"
       "google-cloud-sdk"
       "dotnet-sdk"
+      "antigravity-cli"
     ];
 
     environment.systemPackages = pkgLists.common ++ optionals isPersonal pkgLists.personal;
