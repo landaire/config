@@ -109,11 +109,10 @@ in {
       pkgs.radicle-node
       pkgs.hcloud
       inputs.hxy.packages.${system}.default
+      inputs.pastry.packages.${system}.default
     ]
     ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       zed
-      # pastry's flake builds only for Linux.
-      inputs.pastry.packages.${system}.default
     ];
 
   personal = with pkgs; [
