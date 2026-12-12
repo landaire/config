@@ -5,6 +5,8 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB6CmOIY8QOpHzEN3otjDVxtabXC6evXnSBtdVHY9e95 landerbrandt@gmail.com"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIfIfD4SY/F2kQLfLhc6M8iCK0zz8UOHo0Jj8UJNoDa9 lander@conficker.io"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICzPiahzSGQFXYWbaDmEtf/lRBybmCcfFLNaBmw6F/kZ landerbrandt@gmail.com"
+    # richese
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOEJRFVk6T+YK1wYt77rTGZNc+5GSlSHuUg2cdyNgznC hello@landaire.net"
   ];
 
   # Host keys from /etc/ssh/ssh_host_ed25519_key.pub, which agenix decrypts with.
