@@ -106,7 +106,11 @@ in {
       pkgs.hcloud
       inputs.hxy.packages.${system}.default
     ]
-    ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [zed];
+    ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      zed
+      # pastry's flake builds only for Linux.
+      inputs.pastry.packages.${system}.default
+    ];
 
   personal = with pkgs; [
     sendme

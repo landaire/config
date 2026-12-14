@@ -31,6 +31,10 @@
     hxy.url = "github:landaire/hxy";
     hxy.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Not following our nixpkgs: pastry's build is tested with the Buck2 in its
+    # own pin.
+    pastry.url = "github:landaire/pastry";
+
     steamroom = {
       url = "github:landaire/steamroom/main";
       flake = false;

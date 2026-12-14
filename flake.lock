@@ -445,6 +445,40 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "pastry": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797361512,
+        "narHash": "sha256-uitIWGjcHKAJKxZblcIE+JuJA0I2kRw+W+ksIj80O88=",
+        "owner": "landaire",
+        "repo": "pastry",
+        "rev": "beda44c08ff2f48cf585cca4c90d937a30bfb704",
+        "type": "github"
+      },
+      "original": {
+        "owner": "landaire",
+        "repo": "pastry",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -459,6 +493,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-master": "nixpkgs-master",
+        "pastry": "pastry",
         "steamroom": "steamroom",
         "themes": "themes",
         "ublock": "ublock"
