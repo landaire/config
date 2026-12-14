@@ -39,7 +39,8 @@ def configured-seed-rids [] {
 
 def mirror [repo: record, repos_dir: path, private_repo_dids: list<string>] {
   let slug = $repo.nameWithOwner
-  let display_name = $slug | str replace "/" "."
+  # Only repositories of other owners (landaire-contrib) keep the owner prefix.
+  let display_name = if $repo.owner.login == "landaire" { $repo.name } else { $slug | str replace "/" "." }
   let branch = $repo.defaultBranchRef.name
   # Radicle rejects descriptions over 255 bytes; GitHub allows 350 characters.
   let description = $repo.description | default "" | clip-bytes 255
@@ -171,7 +172,7 @@ def main [] {
     with-env {GH_TOKEN: $token} {
       try {
         let repo = (^gh repo view $slug
-          --json id,name,nameWithOwner,isEmpty,description,defaultBranchRef)
+          --json id,name,nameWithOwner,owner,isEmpty,description,defaultBranchRef)
           | from json
         if $repo.isEmpty {
           error make {msg: "repository is empty"}
