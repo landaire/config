@@ -466,11 +466,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797361512,
-        "narHash": "sha256-uitIWGjcHKAJKxZblcIE+JuJA0I2kRw+W+ksIj80O88=",
+        "lastModified": 1797459919,
+        "narHash": "sha256-n9PG5OdJ8i914xFAJz7xQRyNp6iWdqFMqsvzS5vL2KA=",
         "owner": "landaire",
         "repo": "pastry",
-        "rev": "beda44c08ff2f48cf585cca4c90d937a30bfb704",
+        "rev": "a7d4a16d30462df0768ed43d9aef0dbc67e3524a",
         "type": "github"
       },
       "original": {
