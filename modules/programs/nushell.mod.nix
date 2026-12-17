@@ -42,6 +42,56 @@
           ^rad clone ...$signed_refs_args --seed $node.nid $rid ...$args
         }
 
+        # Hash every file under a directory with SHA-256.
+        #
+        # Paths are relative to the directory. Symbolic links are skipped.
+        # Each file is read into memory before hashing.
+        @example "Hash a directory" { hash-tree ~/Downloads/game }
+        def hash-tree [
+          dir: path # Directory to hash recursively
+        ]: nothing -> table<path: string, sha256: string> {
+          # Canonical root so glob results share its prefix through symlinks.
+          let root = $dir | path expand
+          cd $root
+          glob **/* --no-dir --no-symlink
+          | par-each {|file|
+              {
+                path: ($file | path relative-to $root)
+                sha256: (open --raw $file | hash sha256)
+              }
+            }
+          | sort-by path
+        }
+
+        # Compare two directory trees by SHA-256 file hash.
+        #
+        # Lists files whose contents differ and files present in only one
+        # tree. Symbolic links and empty directories are not compared.
+        @example "Compare two copies of a directory" { diff-trees ~/backup/game ~/Downloads/game }
+        def diff-trees [
+          left: path # First directory
+          right: path # Second directory
+        ]: nothing -> table<path: string, status: string, left: string, right: string> {
+          # Distinct column names: join only suffixes collisions when both
+          # sides have rows, and an empty side contributes no columns.
+          hash-tree $left | rename --column {sha256: left}
+          | join --outer (hash-tree $right | rename --column {sha256: right}) path
+          | where {|row| $row.left? != $row.right? }
+          | each {|row|
+              {
+                path: $row.path
+                status: (
+                  if $row.left? == null { "right only" }
+                  else if $row.right? == null { "left only" }
+                  else { "differs" }
+                )
+                left: $row.left?
+                right: $row.right?
+              }
+            }
+          | sort-by path
+        }
+
         ^ssh-agent -c
          | lines
          | first 2

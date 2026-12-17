@@ -358,6 +358,22 @@ The phone can unpair itself too. Any tailnet machine can read the status with `c
 journalctl -M lumerelay -u lume-relay -f
 ```
 
+## Comparing directory trees
+
+Nushell provides `diff-trees` to check whether two directories hold the same files. It hashes every file in both trees with SHA-256. It lists each path that differs or exists on only one side:
+
+```nu
+diff-trees "~/Downloads/game v1" ~/Downloads/game
+```
+
+Each row has a `status` of `differs`, `left only`, or `right only`, plus the hash from each side. An empty result means every file has the same contents on both sides. Symbolic links and empty directories are not compared. To show only changed files:
+
+```nu
+diff-trees "~/Downloads/game v1" ~/Downloads/game | where status == differs
+```
+
+Run `hash-tree <dir>` to list the hashes for a single directory. Both commands read each file fully into memory, so a very large file needs that much RAM.
+
 ## Secrets
 
 Secrets are [agenix](https://github.com/ryantm/agenix) files in `secrets/`,
