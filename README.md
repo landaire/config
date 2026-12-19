@@ -358,6 +358,17 @@ The phone can unpair itself too. Any tailnet machine can read the status with `c
 journalctl -M lumerelay -u lume-relay -f
 ```
 
+## dzdb on junction
+
+`deploy/junction/dzdb.nix` runs the history backfill of the private repository `landaire/dzdb`. Its `nixosModules.history` adds the `dzdb-steamroom` unit, a steamroom daemon holding one Steam session as the `dzdb-steam` user, the `dzdb-history` user with its state in `/var/lib/dzdb-history`, the `dzdb-history.slice` capped at half the threads and 28 GB, and the `dzdb-history` command. Nothing in it runs on a timer: every run is started by hand. dzdb's `docs/operations.md` ("History backfill") has the commands.
+
+- `secrets/dzdb-steam-tokens.age` is a steamroom `tokens.json` with the refresh token of the Steam client on richese. The unit copies it into place only when junction has no token yet.
+- `secrets/dzdb-history-s3.age` is the S3 key that uploads dzdb's snapshots and blobs: the access key id and the secret key, one per line. Only `dzdb-history upload` runs receive it.
+- `secrets/dzdb-binaryninja-license.age` is the Binary Ninja Commercial `license.dat`.
+- The Binary Ninja zip is never downloaded. It is added to junction's store by hand and kept by the GC root `/nix/var/nix/gcroots/dzdb-binaryninja-zip`; `dzdb.nix` names it and its hash.
+
+dzdb changes reach junction once they are pushed. Update only the dzdb pin with `mise run update:dzdb`, then deploy with `mise run rebuild:junction`. The rebuild builds dzdb's tools on junction.
+
 ## Comparing directory trees
 
 Nushell provides `diff-trees` to check whether two directories hold the same files. It hashes every file in both trees with SHA-256. It lists each path that differs or exists on only one side:

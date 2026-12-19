@@ -12,6 +12,9 @@ let
   };
 in
   {
+    "dzdb-binaryninja-license.age".publicKeys = keys.users ++ [keys.hosts.junction];
+    "dzdb-history-s3.age".publicKeys = keys.users ++ [keys.hosts.junction];
+    "dzdb-steam-tokens.age".publicKeys = keys.users ++ [keys.hosts.junction];
     "lume-relay-apns-ids.age".publicKeys = keys.users ++ [keys.hosts.junction];
     "lume-relay-apns-key.age".publicKeys = keys.users ++ [keys.hosts.junction];
     "lume-relay-state-key.age".publicKeys = keys.users ++ [keys.hosts.junction];

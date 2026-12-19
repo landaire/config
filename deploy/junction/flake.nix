@@ -12,6 +12,9 @@
     # Private, like Poseidon. lume-relay builds with the host's nixpkgs.
     lume.url = "github:landaire/lume";
     lume.inputs.nixpkgs.follows = "base/nixpkgs";
+
+    # Private, like Poseidon. dzdb builds its packages with its own pins.
+    dzdb.url = "github:landaire/dzdb";
   };
 
   outputs =
@@ -19,6 +22,7 @@
       base,
       poseidon,
       lume,
+      dzdb,
       ...
     }:
     {
@@ -27,6 +31,8 @@
           poseidon.nixosModules.default
           ./poseidon.nix
           (import ./lumerelay.nix lume)
+          dzdb.nixosModules.history
+          ./dzdb.nix
         ];
       };
     };
