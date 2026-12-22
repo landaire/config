@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -11,7 +12,26 @@
       buck2 --isolation-dir spotify-playlist-sync run //:spotify-playlist -- sync
   '';
 in {
-  imports = [./junction-hardware.nix];
+  imports = [
+    ./junction-hardware.nix
+    {
+      # Containers copy the host's resolv.conf once, at start, and the LLM
+      # container needs GPU device nodes that appear late in boot. Retry until
+      # both are available, however long the network takes to return.
+      systemd.services = lib.mapAttrs' (name: _:
+        lib.nameValuePair "container@${name}" {
+          startLimitIntervalSec = 0;
+          serviceConfig.RestartSec = "5s";
+          preStart = lib.mkBefore ''
+            if ! grep -q '^nameserver' /etc/resolv.conf; then
+              echo "host DNS is not configured yet" >&2
+              exit 1
+            fi
+          '';
+        })
+      config.containers;
+    }
+  ];
 
   allowedUnfreePackageNames = [
     "nvidia-kernel-modules"
