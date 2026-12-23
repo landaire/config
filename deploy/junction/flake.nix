@@ -14,7 +14,7 @@
     lume.inputs.nixpkgs.follows = "base/nixpkgs";
 
     # Private, like Poseidon. dzdb builds its packages with its own pins.
-    dzdb.url = "github:landaire/dzdb";
+    dzdb.url = "github:landaire/dzdb/next";
   };
 
   outputs =
