@@ -262,11 +262,11 @@
         "steamroom": "steamroom_2"
       },
       "locked": {
-        "lastModified": 1797978885,
-        "narHash": "sha256-cOTblScqEhRZVMk64HbynanT6tbAYiQlcY8K65ts/9M=",
+        "lastModified": 1797994820,
+        "narHash": "sha256-5nuENNiXmRgNFAxD+biOlaqOUuWnq3IC7Wr4s7toHrg=",
         "owner": "landaire",
         "repo": "dzdb",
-        "rev": "6eda328da03563e537106fd56c09e015397eac55",
+        "rev": "54fe7ae58db06a760eeac37b2b892c3bf1217be7",
         "type": "github"
       },
       "original": {
@@ -1175,11 +1175,11 @@
     "steamroom_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1797978174,
-        "narHash": "sha256-tvvQl58jfmDP5TTHJAIzdLtjwqFWjMHGV4iBWqyHRWY=",
+        "lastModified": 1797984948,
+        "narHash": "sha256-bGvJ9xHe4Z3VrpYNHAg5+wM3G9/sREEiN/Wj9lGvjWc=",
         "owner": "landaire",
         "repo": "steamroom",
-        "rev": "16f547fe6cb7f5b23a85542400570f2f3aa625a3",
+        "rev": "11479d357a042bdaf6004da4db4ffc9ff482e357",
         "type": "github"
       },
       "original": {
