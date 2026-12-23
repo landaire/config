@@ -16,6 +16,7 @@ in
 
     # Uploads snapshots and blobs to the bucket prod imports from.
     s3.credentialsFile = config.age.secrets.dzdb-history-s3.path;
+    upload = true;
 
     # The Commercial zip, added to junction's store by hand (README, "dzdb on
     # junction"); Nix never downloads it.
