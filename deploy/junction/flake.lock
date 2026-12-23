@@ -262,11 +262,11 @@
         "steamroom": "steamroom_2"
       },
       "locked": {
-        "lastModified": 1798045116,
-        "narHash": "sha256-vcaZcDGrfDP3DkdaRYWEt0NAlMnPsqvUuIP48cgDyAs=",
+        "lastModified": 1798046819,
+        "narHash": "sha256-Uzi2Dd7HdjlO6H5hm5izvwv4VrW9K3T4hjlYgmV58yc=",
         "owner": "landaire",
         "repo": "dzdb",
-        "rev": "ad6a37e743c10f3059017d4b367b9facfb4a6527",
+        "rev": "b75278648f36fd1150dbc1123252b38895fabd1f",
         "type": "github"
       },
       "original": {
